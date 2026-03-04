@@ -23,6 +23,7 @@ dependencies = [
     "html2text",
     "rich",
     "langchain-google-genai>=4.0.0",
+    "langchain-xai>=1.1.0",
 ]
 
 [project.optional-dependencies]

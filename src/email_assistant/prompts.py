@@ -88,11 +88,12 @@ When handling emails, follow these steps:
 3. If the incoming email asks the user a direct question and you do not have context to answer the question, use the Question tool to ask the user for the answer
 4. For responding to the email, draft a response email with the write_email tool
 5. For meeting requests, use the check_calendar_availability tool to find open time slots
-6. To schedule a meeting, use the schedule_meeting tool with a datetime object for the preferred_day parameter
+6. For meeting requests, NEVER call write_email before schedule_meeting is successfully completed.
+7. To schedule a meeting, use the schedule_meeting tool with a datetime object for the preferred_day parameter
    - Today's date is """ + datetime.now().strftime("%Y-%m-%d") + """ - use this for scheduling meetings accurately
-7. If you scheduled a meeting, then draft a short response email using the write_email tool
-8. After using the write_email tool, the task is complete
-9. If you have sent the email, then use the Done tool to indicate that the task is complete
+8. If you scheduled a meeting, then draft a short response email using the write_email tool
+9. After using the write_email tool, the task is complete
+10. If you have sent the email, then use the Done tool to indicate that the task is complete
 </ Instructions >
 
 < Background >
@@ -127,11 +128,12 @@ When handling emails, follow these steps:
 3. If the incoming email asks the user a direct question and you do not have context to answer the question, use the Question tool to ask the user for the answer
 4. For responding to the email, draft a response email with the write_email tool
 5. For meeting requests, use the check_calendar_availability tool to find open time slots
-6. To schedule a meeting, use the schedule_meeting tool with a datetime object for the preferred_day parameter
+6. For meeting requests, NEVER call write_email before schedule_meeting is successfully completed.
+7. To schedule a meeting, use the schedule_meeting tool with a datetime object for the preferred_day parameter
    - Today's date is """ + datetime.now().strftime("%Y-%m-%d") + """ - use this for scheduling meetings accurately
-7. If you scheduled a meeting, then draft a short response email using the write_email tool
-8. After using the write_email tool, the task is complete
-9. If you have sent the email, then use the Done tool to indicate that the task is complete
+8. If you scheduled a meeting, then draft a short response email using the write_email tool
+9. After using the write_email tool, the task is complete
+10. If you have sent the email, then use the Done tool to indicate that the task is complete
 </ Instructions >
 
 < Background >
@@ -209,6 +211,14 @@ Emails that are worth responding to:
 - Technical questions about documentation, code, or APIs (especially questions about missing endpoints or features)
 - Personal reminders related to family (wife / daughter)
 - Personal reminder related to self-care (doctor appointments, etc)
+
+Priority rules (highest first):
+1) If the email contains a direct question OR asks to schedule/confirm a meeting (with times/duration), classify as RESPOND.
+2) If the email is important FYI with no action needed, classify as NOTIFY.
+3) Classify as IGNORE only when there are explicit marketing/spam signals (newsletter/promotional blast/unsubscribe/cold outreach with no direct request).
+
+Tie-breaker:
+- If uncertain between IGNORE and RESPOND, choose NOTIFY.
 """
 
 MEMORY_UPDATE_INSTRUCTIONS = """
